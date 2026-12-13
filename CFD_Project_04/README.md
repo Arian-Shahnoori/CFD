@@ -340,7 +340,7 @@ The Reynolds-number study considers $Re=50$, $100$, $200$, and $400$ on a $40\ti
 
 As Reynolds number increases, the secondary vortices become larger and the primary vortex center shifts. The iteration count and elapsed computational time also increase. The final total RMS residuals remain within a relatively narrow range and do not vary monotonically with Reynolds number.
 
-![Effect of Reynolds number on velocity magnitude and streamlines](CFD_04_2D_Navier_Stokes/report/figures/velocity_magnitude_streamlines.png)
+![Effect of Reynolds number on velocity magnitude and streamlines](CFD_04_2D_Navier_Stokes/report/figures/parameter_studies_re.png)
 
 ### 6. Effect of cavity aspect ratio
 
