@@ -1,0 +1,51 @@
+\subsection{Iterative Procedure and Convergence Criteria}
+
+The numerical solution is obtained through an iterative pseudo-time procedure. Initially, the boundary conditions are applied to the solution field. At each iteration, the selected numerical method (APF, RK4, or direct) advances the solution by one pseudo-time step. The boundary conditions are then reapplied before the convergence measures are evaluated.
+
+Let $\mathbf{U}^{n}$ denote the solution at iteration $n$. The change in the solution during an iteration is
+
+\begin{equation}
+    \Delta\mathbf{U}^{n}
+    =
+    \mathbf{U}^{n+1}-\mathbf{U}^{n}.
+\end{equation}
+
+The convergence of each solution component is monitored using the corresponding update norm:
+
+\begin{equation}
+    e_p^n=\mathcal{N}_{\Delta,p}
+    (\mathbf{U}^{n+1},\mathbf{U}^{n}),
+    \qquad
+    e_u^n=\mathcal{N}_{\Delta,u}
+    (\mathbf{U}^{n+1},\mathbf{U}^{n}),
+    \qquad
+    e_v^n=\mathcal{N}_{\Delta,v}
+    (\mathbf{U}^{n+1},\mathbf{U}^{n}),
+\end{equation}
+
+where $\mathcal{N}_{\Delta}$ represents the update-norm calculation implemented in the diagnostic module. Convergence is declared when all three update norms fall below the prescribed tolerance:
+
+\begin{equation}
+    \boxed{
+    \max\left(e_p^n,e_u^n,e_v^n\right)
+    < \varepsilon,
+    }
+\end{equation}
+
+where $\varepsilon$ is the convergence tolerance specified in the simulation configuration.
+
+In addition to the update norms, the norms of the right-hand side of the discretized governing equations are evaluated for pressure and both velocity components:
+
+\begin{equation}
+    r_p^n=\mathcal{N}_{R,p}(\mathbf{U}^{n+1}),
+    \qquad
+    r_u^n=\mathcal{N}_{R,u}(\mathbf{U}^{n+1}),
+    \qquad
+    r_v^n=\mathcal{N}_{R,v}(\mathbf{U}^{n+1}).
+\end{equation}
+
+These quantities provide additional information about the remaining imbalance in the discretized equations. They are recorded throughout the simulation and used to monitor the convergence behavior, but they do not directly determine the stopping condition.
+
+The update and right-hand-side norms are stored at every iteration to allow their evolution to be examined after the simulation. Progress is also printed at regular intervals, with the default reporting interval set to 50 iterations. The simulation terminates when the convergence criterion is satisfied or when the prescribed maximum number of iterations is reached.
+
+Finally, the computational time is measured using the Python \texttt{time.perf\_counter()} function. The solution procedure returns the final flow field, the number of iterations, the convergence status, the convergence history, and the total measured CPU time.

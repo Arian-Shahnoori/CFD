@@ -1,0 +1,61 @@
+\subsection{Grid Convergence Analysis and Observed Spatial Order}
+
+Since an exact solution for the complete velocity field is not available, the numerical error cannot be evaluated directly. Instead, the observed spatial order of convergence is estimated by comparing solutions obtained on three successively refined grids.
+
+The three grids used in this study have resolutions of $10\times10$, $20\times20$, and $40\times40$. Their characteristic grid spacings satisfy
+
+\begin{equation}
+    h_2=\frac{h_1}{2},
+    \qquad
+    h_3=\frac{h_2}{2}.
+\end{equation}
+
+Assuming that the numerical solutions approach a common limiting solution as the grid is refined, the solution on a grid with characteristic spacing $h$ can be expressed as
+
+\begin{equation}
+    \mathbf{U}_h
+    =
+    \mathbf{U}_{\mathrm{lim}}+C h^p,
+\end{equation}
+
+where $\mathbf{U}_{\mathrm{lim}}$ is the limiting solution, $C$ is the leading error coefficient, and $p$ is the observed spatial order of convergence.
+
+The differences between successive grid solutions are defined as
+
+\begin{equation}
+    D_{12}=\left\|\mathbf{U}_{h_1}-\mathbf{U}_{h_2}\right\|_2,
+    \qquad
+    D_{23}=\left\|\mathbf{U}_{h_2}-\mathbf{U}_{h_3}\right\|_2.
+\end{equation}
+
+Since the solutions are defined at different cell-center locations, they are first interpolated onto common physical locations before the differences are calculated. Assuming that the solutions are within the asymptotic convergence range, the observed spatial order is estimated from
+
+\begin{equation}
+    p_{\mathrm{obs}}
+    =
+    \frac{\ln(D_{12}/D_{23})}{\ln 2}.
+\end{equation}
+
+Figure~\ref{fig:grid_differences} shows the differences between successive grid solutions as a function of grid spacing. The differences decrease with refinement, indicating that the numerical solutions approach one another as the grid is refined. The calculated observed order is
+
+\begin{equation}
+    \boxed{p_{\mathrm{obs}}=1.566}.
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/grid_differences.pdf}
+    \caption{Differences between successive numerical solutions as a function of grid spacing.}
+    \label{fig:grid_differences}
+\end{figure}
+
+A further comparison is provided in Fig.~\ref{fig:velocity_profiles}, which shows the horizontal velocity profile along the cavity mid-plane for the three grid resolutions. The profiles become closer as the grid is refined, particularly between the $20\times20$ and $40\times40$ grids.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/velocity_profiles.pdf}
+    \caption{Horizontal velocity profiles along the cavity mid-plane for the three grid resolutions.}
+    \label{fig:velocity_profiles}
+\end{figure}
+
+The observed order of $1.566$ indicates convergence with grid refinement, although it is lower than the nominal second-order accuracy of the spatial discretization. This difference may reflect the influence of the grid resolution and the remaining numerical errors. The observed order alone does not establish the absolute accuracy of the finest-grid solution.

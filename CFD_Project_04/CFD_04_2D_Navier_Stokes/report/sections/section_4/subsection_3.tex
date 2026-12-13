@@ -1,0 +1,45 @@
+\subsection{Flow Structure in the Tall Cavity}
+
+The effect of the cavity aspect ratio is examined by increasing the height-to-width ratio to $H/W=3$. The simulation is performed on a $10\times30$ grid at $Re=100$. The complete simulation parameters and computational performance are listed in Table~\ref{tab:tall_cavity}.
+
+\begin{table}[htbp]
+\centering
+\caption{Simulation parameters and computational performance for the tall cavity.}
+\label{tab:tall_cavity}
+\begin{tabular}{lclc}
+\hline
+\textbf{Parameter} & \textbf{Value} &
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Grid resolution & $10\times30$ & Width & 1 \\
+Height & 3 & Reynolds number & 100 \\
+$\beta$ & 1 & $A$ & 0.3 \\
+Pseudo-time step ($\Delta t$) & 0.005 & $w$ & 1.1 \\
+Convergence tolerance & $10^{-6}$ & Upper-wall velocity & 1 \\
+Numerical method & RK4 & Iterations & 7985 \\
+Convergence status & Converged & Elapsed time & 7.07 s \\
+\hline
+\end{tabular}
+\end{table}
+
+The velocity-magnitude contour in Fig.~\ref{fig:tall_cavity} shows two distinct vortices within the elongated cavity. The flow near the bottom of the cavity exhibits a more complex pattern, with interacting flow structures and local recirculation. This indicates that increasing the cavity height leads to a more complex flow structure than that observed in the baseline case.
+
+The vortex centers are identified and marked with crosses in Fig.~\ref{fig:tall_cavity_vortex_centers}, where their corresponding coordinates are also indicated. This provides a more precise description of the locations of the main recirculation centers.
+
+The residual histories in Fig.~\ref{fig:tall_cavity} show the convergence behavior of the numerical solution. The simulation satisfies the prescribed convergence criterion after 7985 iterations, with an elapsed computational time of approximately 7.07 s.
+
+Compared with the baseline simulation, the tall-cavity case requires substantially more iterations and computational time. Although its total number of grid cells is lower, the grid has more cells in the vertical direction and the pseudo-time step is reduced from 0.05 to 0.005. These differences, together with the altered flow structure, are associated with the increased computational cost.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/tall_cavity.pdf}
+    \caption{Tall-cavity simulation: velocity-magnitude contours and convergence histories of the pressure and velocity residual norms.}
+    \label{fig:tall_cavity}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.4\textwidth]{figures/velocity_streamlines_vortex_centers.pdf}
+    \caption{Velocity-magnitude contours and streamlines in the tall cavity. Crosses indicate the identified vortex centers, with their coordinates shown in the figure.}
+    \label{fig:tall_cavity_vortex_centers}
+\end{figure}

@@ -1,0 +1,43 @@
+\subsection{Baseline Cavity-Flow Solution}
+
+The baseline simulation is performed to examine the computed flow field and evaluate the convergence behavior of the numerical solution. The simulation parameters and computational performance are summarized in Table~\ref{tab:baseline_simulation}.
+
+\begin{table}[htbp]
+\centering
+\caption{Baseline simulation parameters and computational performance.}
+\label{tab:baseline_simulation}
+\begin{tabular}{lc}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Numerical method & RK4 \\
+Reynolds number & 100 \\
+Grid resolution & $20\times20$ \\
+Pseudo-time step & 0.05 \\
+Upper-wall velocity & 1.0 \\
+Number of iterations & 834 \\
+Convergence status & Converged \\
+Elapsed computational time & 0.875 s \\
+\hline
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:basic_solution} shows the pressure, horizontal velocity, vertical velocity, and velocity magnitude distributions. The pressure field exhibits negative values near the upper-left corner and positive values near the upper-right corner, while remaining close to zero over most of the domain. The velocity-magnitude contour and streamlines reveal the recirculating flow pattern and the primary vortex.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/basic_solution.pdf}
+    \caption{Baseline cavity-flow solution: pressure, horizontal velocity, vertical velocity, and velocity magnitude with streamlines.}
+    \label{fig:basic_solution}
+\end{figure}
+
+The convergence behavior is further examined through the right-hand-side residual norms of pressure and both velocity components, as shown in Fig.~\ref{fig:basic_solution_convergence}. All three residual norms decrease during the iterative solution, indicating convergence of the discretized governing equations. The simulation satisfies the prescribed convergence criterion after 834 iterations, with a reported computational time of 0.875 s.
+
+It should be noted that the residual norms shown in this figure are used to monitor convergence, whereas the actual stopping criterion is based on the norms of the solution updates between consecutive iterations, as described in Section~3.5.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/basic_solution_convergence}
+    \caption{Evolution of the pressure and velocity right-hand-side residual norms during the baseline simulation.}
+    \label{fig:basic_solution_convergence}
+\end{figure}

@@ -1,0 +1,35 @@
+\subsection{Computational Grid and Variable Arrangement}
+
+The computational domain is discretized using a structured, uniform Cartesian grid consisting of $n_x$ cells in the horizontal direction and $n_y$ cells in the vertical direction. The grid spacings are defined as
+
+\begin{equation}
+    \Delta x = \frac{W}{n_x},
+    \qquad
+    \Delta y = \frac{H}{n_y}.
+\end{equation}
+
+The numerical variables are stored using a collocated arrangement, in which pressure and both velocity components are defined at the same cell centers. The center coordinates of each cell are given by
+
+\begin{equation}
+    x_i = \left(i-\frac{1}{2}\right)\Delta x,
+    \qquad
+    y_j = \left(j-\frac{1}{2}\right)\Delta y,
+\end{equation}
+
+where $i=1,\ldots,n_x$ and $j=1,\ldots,n_y$.
+
+One layer of ghost cells is added around the physical computational domain, resulting in an extended array of size $(n_x+2)\times(n_y+2)$. These cells are used to implement the boundary conditions and evaluate numerical fluxes near the domain boundaries. The physical cells correspond to indices $i=1,\ldots,n_x$ and $j=1,\ldots,n_y$.
+
+At each grid location, the solution is stored as a three-component vector,
+
+\begin{equation}
+    \mathbf{U}_{i,j}
+    =
+    \begin{pmatrix}
+        p_{i,j}\\
+        u_{i,j}\\
+        v_{i,j}
+    \end{pmatrix},
+\end{equation}
+
+where $p_{i,j}$, $u_{i,j}$, and $v_{i,j}$ denote the pressure and velocity components, respectively. This arrangement is also reflected in the numerical implementation, where the solution array has three components corresponding to pressure, horizontal velocity, and vertical velocity.

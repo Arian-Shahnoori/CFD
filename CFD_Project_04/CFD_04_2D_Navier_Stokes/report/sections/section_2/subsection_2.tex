@@ -1,0 +1,87 @@
+\subsection{Governing Equations for Two-Dimensional Incompressible Flow}
+
+The governing equations for two-dimensional incompressible flow are the continuity equation and the two momentum equations. In dimensionless conservative form, these equations are expressed as
+
+\begin{align}
+    \frac{\partial u}{\partial x}
+    + \frac{\partial v}{\partial y}
+    &= 0,
+    \label{eq:continuity}
+    \\
+    \frac{\partial u}{\partial t}
+    + \frac{\partial (u^2)}{\partial x}
+    + \frac{\partial (uv)}{\partial y}
+    &= -\frac{\partial p}{\partial x}
+    + \frac{1}{Re}
+    \left(
+        \frac{\partial^2 u}{\partial x^2}
+        + \frac{\partial^2 u}{\partial y^2}
+    \right),
+    \label{eq:x_momentum}
+    \\
+    \frac{\partial v}{\partial t}
+    + \frac{\partial (uv)}{\partial x}
+    + \frac{\partial (v^2)}{\partial y}
+    &= -\frac{\partial p}{\partial y}
+    + \frac{1}{Re}
+    \left(
+        \frac{\partial^2 v}{\partial x^2}
+        + \frac{\partial^2 v}{\partial y^2}
+    \right).
+    \label{eq:y_momentum}
+\end{align}
+
+Here, $u$ and $v$ denote the velocity components in the $x$ and $y$ directions, respectively, and $p$ is the pressure. The first equation expresses mass conservation, while the second and third equations represent momentum conservation in the horizontal and vertical directions. The Reynolds number, $Re$, represents the ratio of inertial to viscous effects.
+
+In the incompressible formulation, pressure does not have an independent evolution equation. Instead, it is coupled to the velocity field through the momentum equations and the continuity constraint. This coupling makes the numerical solution more involved, since the pressure field must be determined consistently with the incompressibility condition.
+
+To facilitate the numerical treatment of this pressure--velocity coupling, the artificial compressibility method is employed. In this approach, a pseudo-time pressure derivative is introduced into the continuity equation:
+
+\begin{equation}
+    \beta \frac{\partial p}{\partial t}
+    + \frac{\partial u}{\partial x}
+    + \frac{\partial v}{\partial y}
+    = 0,
+    \label{eq:artificial_continuity}
+\end{equation}
+
+where $\beta$ is the artificial compressibility parameter. This additional term is numerical rather than physical; it modifies the governing system to establish an explicit coupling between pressure and velocity. The value of $\beta$ controls the pressure response in pseudo-time and the propagation speed of artificial pressure disturbances.
+
+With this modification, the governing equations can be written in a unified vector-conservative form:
+
+\begin{equation}
+    \frac{\partial \mathbf{U}}{\partial t}
+    + \frac{\partial \mathbf{F}}{\partial x}
+    + \frac{\partial \mathbf{G}}{\partial y}
+    = \mathbf{0},
+    \label{eq:vector_governing}
+\end{equation}
+
+where $\mathbf{U}$ is the solution vector, and $\mathbf{F}$ and $\mathbf{G}$ are the flux vectors in the $x$ and $y$ directions, respectively. They are defined as
+
+\begin{equation}
+    \mathbf{U}
+    =
+    \begin{pmatrix}
+        p \\ u \\ v
+    \end{pmatrix},
+    \qquad
+    \mathbf{F}
+    =
+    \begin{pmatrix}
+        \dfrac{u}{\beta} \\[4pt]
+        u^2+p-\dfrac{1}{Re}\dfrac{\partial u}{\partial x} \\[4pt]
+        uv-\dfrac{1}{Re}\dfrac{\partial v}{\partial x}
+    \end{pmatrix},
+    \qquad
+    \mathbf{G}
+    =
+    \begin{pmatrix}
+        \dfrac{v}{\beta} \\[4pt]
+        uv-\dfrac{1}{Re}\dfrac{\partial u}{\partial y} \\[4pt]
+        v^2+p-\dfrac{1}{Re}\dfrac{\partial v}{\partial y}
+    \end{pmatrix}.
+    \label{eq:solution_flux_vectors}
+\end{equation}
+
+The vector formulation provides a common framework for the numerical discretization and solution of the governing equations. In particular, it allows the convective, pressure, and viscous contributions to be represented through the directional fluxes, which are used in the numerical methods described in Section~3.

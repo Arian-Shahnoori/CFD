@@ -1,0 +1,154 @@
+
+\subsection{Numerical Solution Methods}
+
+Three numerical methods are implemented to advance the discretized governing equations: approximate factorization (APF), a direct sparse solution method, and the explicit fourth-order Runge--Kutta method (RK4). The first two methods solve the implicit algebraic system, whereas RK4 advances the solution explicitly.
+
+\subsubsection{Approximate Factorization (APF)}
+
+The approximate factorization method reduces the computational cost of solving the implicit system by splitting the two-dimensional operator into two one-dimensional operators. The expression in the coefficient matrix of Eq.~(7) can be approximated as the product of two factors, introducing a splitting error of order $\mathcal{O}(\Delta t^2)$:
+
+\begin{equation}
+\begin{aligned}
+&\left[
+\mathbf{I}
++\Delta t
+\left(
+\mathbf{A}_x E_{-1,0}
++\mathbf{B}_x
++\mathbf{C}_x E_{1,0}
+\right)
+\right]\\
+&\qquad \times
+\left[
+\mathbf{I}
++\Delta t
+\left(
+\mathbf{A}_y E_{0,-1}
++\mathbf{B}_y
++\mathbf{C}_y E_{0,1}
+\right)
+\right]
+\delta\mathbf{U}^{n+1}
+=
+\Delta t\,\mathbf{RHS}^{n}.
+\end{aligned}
+\end{equation}
+
+Defining an intermediate solution vector $\delta\mathbf{U}^{*}$, the factorized system is solved in two successive steps:
+
+\begin{equation}
+\left[
+\mathbf{I}
++\Delta t
+\left(
+\mathbf{A}_x E_{-1,0}
++\mathbf{B}_x
++\mathbf{C}_x E_{1,0}
+\right)
+\right]
+\delta\mathbf{U}^{*}
+=
+\Delta t\,\mathbf{RHS}^{n}.
+\tag{16}
+\end{equation}
+
+\begin{equation}
+\left[
+\mathbf{I}
++\Delta t
+\left(
+\mathbf{A}_y E_{0,-1}
++\mathbf{B}_y
++\mathbf{C}_y E_{0,1}
+\right)
+\right]
+\delta\mathbf{U}^{n+1}
+=
+\delta\mathbf{U}^{*}.
+\tag{17}
+\end{equation}
+
+In the first step, Eq.~(16) is solved separately for each horizontal row of cells. Each resulting system is block tridiagonal, with one $3\times3$ block for each cell in the row. Therefore, the system dimension for each row is $3n_x\times3n_x$. After solving all rows, the intermediate solution $\delta\mathbf{U}^{*}$ is assembled over the entire domain.
+
+In the second step, Eq.~(17) is solved separately for each vertical column. These systems are also block tridiagonal, with dimensions of $3n_y\times3n_y$. Once all columns have been solved, the updated solution increment $\delta\mathbf{U}^{n+1}$ is obtained for the entire domain.
+
+Finally, the solution is updated according to
+
+\begin{equation}
+    \mathbf{U}^{n+1}
+    =
+    \mathbf{U}^{n}
+    +
+    \delta\mathbf{U}^{n+1}.
+\end{equation}
+
+Thus, the two-dimensional implicit system is replaced by successive sets of one-dimensional block-tridiagonal systems, reducing the computational effort associated with solving the full system.
+
+\subsubsection{Direct Sparse Solution Method}
+
+In the direct solution method, the full two-dimensional implicit system in Eq.~(7) is assembled and solved without directional factorization. The resulting coefficient matrix is sparse and has a five-point block structure, corresponding to each cell and its four neighboring cells. Each nonzero block is a $3\times3$ matrix, associated with the pressure and two velocity components.
+
+The global system can be written as
+
+\begin{equation}
+    \mathbf{M}\,\delta\mathbf{U}^{n+1}
+    =
+    \Delta t\,\mathbf{RHS}^{n},
+\end{equation}
+
+where $\mathbf{M}$ is the assembled sparse coefficient matrix and $\delta\mathbf{U}^{n+1}$ contains the solution increments at all computational cells. Unlike APF, this method solves the coupled system over the entire computational domain in a single linear-system solve. The solution is then updated using
+
+\begin{equation}
+    \mathbf{U}^{n+1}
+    =
+    \mathbf{U}^{n}
+    +
+    \delta\mathbf{U}^{n+1}.
+\end{equation}
+
+\subsubsection{Explicit Fourth-Order Runge--Kutta Method (RK4)}
+
+An alternative to the implicit methods is explicit time integration. In this project, the classical fourth-order Runge--Kutta method is used. It advances the semi-discrete governing equations through four evaluations of the right-hand side within each pseudo-time step.
+
+Let $\mathcal{R}(\mathbf{U})$ denote the discrete right-hand side evaluated from the current solution. The four Runge--Kutta stages are
+
+\begin{align}
+    \mathbf{k}_1
+    &=\mathcal{R}(\mathbf{U}^{n}),
+    \tag{18}\\
+    \mathbf{k}_2
+    &=\mathcal{R}\left(
+    \mathbf{U}^{n}
+    +\frac{\Delta t}{2}\mathbf{k}_1
+    \right),
+    \tag{19}\\
+    \mathbf{k}_3
+    &=\mathcal{R}\left(
+    \mathbf{U}^{n}
+    +\frac{\Delta t}{2}\mathbf{k}_2
+    \right),
+    \tag{20}\\
+    \mathbf{k}_4
+    &=\mathcal{R}\left(
+    \mathbf{U}^{n}
+    +\Delta t\,\mathbf{k}_3
+    \right).
+    \tag{21}
+\end{align}
+
+The solution at the next pseudo-time step is then calculated as
+
+\begin{equation}
+    \mathbf{U}^{n+1}
+    =
+    \mathbf{U}^{n}
+    +\frac{\Delta t}{6}
+    \left(
+    \mathbf{k}_1
+    +2\mathbf{k}_2
+    +2\mathbf{k}_3
+    +\mathbf{k}_4
+    \right).
+\end{equation}
+
+At each stage, the boundary conditions are applied to the intermediate solution before evaluating the right-hand side. They are also reapplied to the final updated solution. Unlike APF and the direct method, RK4 does not require the solution of an algebraic system at each pseudo-time step. Instead, it evaluates the right-hand side four times and updates the solution explicitly.

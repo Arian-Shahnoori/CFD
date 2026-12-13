@@ -1,0 +1,58 @@
+\subsection{Effect of Lid Velocity}
+
+The effect of the moving-wall velocity on the cavity flow is investigated by varying the upper-wall velocity, $u_{\mathrm{wall}}$, from 0.5 to 2.0. All simulations are performed on a $40\times40$ grid at $Re=100$, using the RK4 method. The remaining numerical and physical parameters are kept constant, as summarized in Table~\ref{tab:lid_velocity_setup}.
+
+\begin{table}[htbp]
+\centering
+\caption{Common simulation parameters for the lid-velocity study.}
+\label{tab:lid_velocity_setup}
+\begin{tabular}{lclc}
+\hline
+\textbf{Parameter} & \textbf{Value} &
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Grid resolution & $40\times40$ & Domain dimensions & $1\times1$ \\
+Reynolds number & 100 & $\beta$ & 1 \\
+$A$ & 0.3 & Pseudo-time step ($\Delta t$) & 0.01 \\
+Relaxation parameter ($w$) & 1 & Convergence tolerance & $10^{-6}$ \\
+Numerical method & RK4 & Upper-wall velocity & 0.5--2.0 \\
+\hline
+\end{tabular}
+\end{table}
+
+The velocity-magnitude contours and streamlines for the four upper-wall velocities are shown in Fig.~\ref{fig:lid_velocity_effect}. As the wall velocity increases, the secondary vortical structures near the cavity corners become progressively more apparent. This indicates the development of additional local recirculation regions as the strength of the lid-driven motion increases.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/parameter_study_lid_velocity.pdf}
+    \caption{Effect of upper-wall velocity on the velocity magnitude and streamline patterns in the lid-driven cavity at $Re=100$.}
+    \label{fig:lid_velocity_effect}
+\end{figure}
+
+The maximum velocity magnitude, iteration count, elapsed computational time, and final residuals are summarized in Table~\ref{tab:lid_velocity_results}. The maximum velocity increases from 0.463 at $u_{\mathrm{wall}}=0.5$ to 1.818 at $u_{\mathrm{wall}}=2.0$. This nearly proportional increase indicates that the overall velocity magnitude responds approximately linearly to the imposed wall velocity over the range considered.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Computational results for the lid-velocity study.}
+\label{tab:lid_velocity_results}
+\begin{tabular}{c r r c c c}
+\hline
+\textbf{$u_{\mathrm{wall}}$} &
+\textbf{Iterations} &
+\textbf{Time (s)} &
+\textbf{Maximum speed} &
+\textbf{Total residual} &
+\textbf{Converged} \\
+\hline
+0.50 & 3093 & 5.039 & 0.46305 & $8.342\times10^{-5}$ & Yes \\
+1.00 & 3337 & 5.412 & 0.92323 & $8.756\times10^{-5}$ & Yes \\
+1.50 & 3231 & 5.592 & 1.37470 & $8.393\times10^{-5}$ & Yes \\
+2.00 & 3081 & 5.237 & 1.81804 & $8.949\times10^{-5}$ & Yes \\
+\hline
+\end{tabular}
+\end{table}
+
+All four simulations satisfy the prescribed convergence criterion. The iteration counts range from 3081 to 3337, while the elapsed computational times remain between approximately 5.04 and 5.59 s. Neither quantity exhibits a monotonic trend with increasing wall velocity. Similarly, the final total RMS residuals remain within a narrow range, between $8.34\times10^{-5}$ and $8.95\times10^{-5}$.
+
+Overall, increasing the upper-wall velocity strengthens the circulation and makes the secondary corner vortices more pronounced, while the maximum velocity magnitude increases approximately in proportion to the imposed wall speed. The computational effort and final residual levels, however, remain relatively similar across the cases considered.

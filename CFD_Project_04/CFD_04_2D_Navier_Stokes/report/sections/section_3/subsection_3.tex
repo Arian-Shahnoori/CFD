@@ -1,0 +1,94 @@
+\subsection{Pressure Treatment and Boundary-Condition Implementation}
+
+The boundary conditions are implemented using ghost cells surrounding the computational domain. For a wall with prescribed velocity components $(u_w,v_w)$, the boundary relations for pressure and velocity are
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+    p_g &= p_i,\\
+    u_g &= 2u_w-u_i,\\
+    v_g &= 2v_w-v_i,
+\end{aligned}}
+\tag{27}
+\end{equation}
+
+where the subscripts $g$ and $i$ denote the ghost cell and its adjacent interior cell, respectively. The curvature correction vanishes for the straight walls considered in this study. For stationary walls, $u_w=v_w=0$, whereas for the moving upper wall, $u_w=U_{\mathrm{wall}}$ and $v_w=0$.
+
+For a prescribed constant wall velocity, the implicit boundary conditions in terms of the solution increments are
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+    \delta p_g-\delta p_i &= 0,\\
+    \delta u_g+\delta u_i &= 0,\\
+    \delta v_g+\delta v_i &= 0.
+\end{aligned}}
+\tag{28}
+\end{equation}
+
+These relations are incorporated into the coefficient matrix of the implicit system. For a boundary row involving an interior cell and its adjacent ghost cell, the corresponding terms can be written as
+
+\begin{equation}
+    \mathbf{K}_i\delta\mathbf{U}_i
+    +\mathbf{K}_g\delta\mathbf{U}_g
+    =\mathbf{b}_i,
+\end{equation}
+
+where $\mathbf{K}_i$ and $\mathbf{K}_g$ are $3\times3$ coefficient blocks. Equation (28) can be expressed in matrix form as
+
+\begin{equation}
+    \delta\mathbf{U}_g+
+    \underbrace{
+    \begin{pmatrix}
+        -1&0&0\\
+        0&1&0\\
+        0&0&1
+    \end{pmatrix}}_{\mathbf{S}}
+    \delta\mathbf{U}_i
+    =\mathbf{0}.
+\end{equation}
+
+Substituting this relation into the boundary row gives the modified coefficient block:
+
+\begin{equation}
+\boxed{
+    \left(\mathbf{K}_i-\mathbf{K}_g\mathbf{S}\right)
+    \delta\mathbf{U}_i
+    =\mathbf{b}_i.
+}
+\tag{29}
+\end{equation}
+
+The same treatment is applied to the boundary cells along all four walls. After convergence at each pseudo-time step, the ghost-cell solution vectors are updated using Eq.~(27) before the next step. In the present configuration, all walls are stationary. In the subsequent lid-driven cavity cases, only the upper wall has a nonzero tangential velocity.
+
+The pressure boundary condition is homogeneous Neumann at all four walls:
+
+\begin{equation}
+    \frac{\partial p}{\partial n}=0.
+\end{equation}
+
+Since this condition does not prescribe an absolute pressure value, the pressure may drift during the iterative solution. To prevent this, the pressure in one ghost cell is fixed at zero:
+
+\begin{equation}
+    p_{g,\mathrm{ref}}=0.
+\end{equation}
+
+Another numerical issue is the appearance of non-physical pressure oscillations due to insufficient pressure coupling between neighboring cells in the collocated arrangement. To suppress these oscillations, an artificial pressure-diffusion term is added to the integral flux of the continuity equation. Its contribution to the discrete residual is
+
+\begin{equation}
+    R_{p,ij}^{\mathrm{diff}}
+    =
+    A(\Delta x)^2\nabla_h^2p_{ij},
+\end{equation}
+
+where the discrete pressure Laplacian is
+
+\begin{equation}
+    \nabla_h^2p_{ij}
+    =
+    \frac{p_{i+1,j}-2p_{i,j}+p_{i-1,j}}{(\Delta x)^2}
+    +
+    \frac{p_{i,j+1}-2p_{i,j}+p_{i,j-1}}{(\Delta y)^2}.
+\end{equation}
+
+The parameter $A$ controls the damping of pressure oscillations and the magnitude of the additional numerical contribution. It must therefore be chosen sufficiently small to limit the numerical error introduced by this term.

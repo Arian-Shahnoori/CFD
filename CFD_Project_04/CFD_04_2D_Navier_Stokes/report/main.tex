@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+
+%================================================
+% Packages and formatting
+%================================================
+
+\input{packages}
+
+%================================================
+% Document information
+%================================================
+
+\title{
+    \Huge\textbf{Numerical Simulation of
+    Two-Dimensional Incompressible
+    Lid-Driven Cavity Flow}\\[0.4cm]
+    \Large
+    Numerical Methods, Verification,
+    Solver Comparison, and Parametric Studies
+}
+
+\vspace{-0.7cm}
+
+\author{
+    \Large Arian Shahnoori
+}
+
+\vspace{-0.7cm}
+
+\date{\today}
+
+%================================================
+\begin{document}
+%================================================
+
+%------------------------------------------------
+% Title and abstract
+%------------------------------------------------
+
+\pagenumbering{gobble}
+
+\maketitle
+
+\vspace{-1.3cm}
+
+\begin{abstract}
+A numerical framework is developed for the simulation of
+two-dimensional incompressible lid-driven cavity flow.
+The governing Navier--Stokes equations are discretized on
+a Cartesian computational grid using a cell-centered
+collocated arrangement and ghost-cell boundary treatment.
+Three numerical solution methods are implemented and
+compared: a classical fourth-order Runge--Kutta method
+(RK4), an approximate factorization method (APF), and a
+direct sparse solution method (DIRECT). The numerical
+framework is examined through baseline simulations, grid
+convergence analysis, and simulations in an elongated
+cavity. The observed spatial order of convergence is
+estimated from solutions on successively refined grids.
+The computational performance of the three solution
+methods is then compared under identical simulation
+conditions. Finally, parametric studies investigate the
+effects of Reynolds number, cavity aspect ratio, and
+upper-wall velocity on the flow structure, convergence
+behavior, and computational cost. The results show that
+the flow structure changes substantially with the
+geometric and flow parameters, while RK4 provides the
+lowest computational time among the three methods for
+the solver-comparison case considered.
+\end{abstract}
+
+\vspace{-0.7cm}
+
+%------------------------------------------------
+% Problem overview
+%------------------------------------------------
+
+\begin{center}
+    \textbf{Study Overview}
+
+    \vspace{0.15cm}
+
+    {\small
+    \renewcommand{\arraystretch}{1.15}
+    \setlength{\tabcolsep}{5pt}
+
+    \begin{tabular}{@{}p{0.27\textwidth}p{0.68\textwidth}@{}}
+        \toprule
+        \textbf{Problem} &
+        Two-dimensional incompressible lid-driven cavity flow \\
+
+        \textbf{Governing physics} &
+        Conservation of mass and momentum \\
+
+        \textbf{Computational domain} &
+        Rectangular cavity with variable height-to-width ratio \\
+
+        \textbf{Boundary conditions} &
+        No-slip walls with a moving upper wall \\
+
+        \textbf{Grid arrangement} &
+        Cell-centered collocated Cartesian grid \\
+
+        \textbf{Spatial discretization} &
+        Second-order spatial discretization \\
+
+        \textbf{Boundary treatment} &
+        Ghost-cell boundary closures and pressure stabilization \\
+
+        \textbf{Numerical solution methods} &
+        Classical fourth-order Runge--Kutta (RK4),
+        approximate factorization (APF), and direct sparse
+        solution (DIRECT) \\
+
+        \textbf{Convergence criterion} &
+        Norms of solution updates between consecutive iterations \\
+
+        \textbf{Verification} &
+        Grid refinement and observed spatial order of convergence \\
+
+        \textbf{Solver comparison} &
+        Iteration count, elapsed computational time, and
+        final RMS residuals \\
+
+        \textbf{Parametric studies} &
+        Reynolds number, cavity aspect ratio, and upper-wall velocity \\
+
+        \textbf{Programming language} &
+        Python \\
+        \bottomrule
+    \end{tabular}
+    }
+\end{center}
+
+%================================================
+% Contents
+%================================================
+
+\clearpage
+
+\pagenumbering{roman}
+
+\tableofcontents
+
+\clearpage
+
+%================================================
+% Main report
+%================================================
+
+\pagenumbering{arabic}
+
+\input{sections/01_introduction}
+\input{sections/02_Physical_Model_and_Governing_Equations}
+\input{sections/03_Numerical_Methodology}
+\input{sections/04_Verification_and_Baseline_Simulations}
+\input{sections/05_Comparison_of_Numerical_Solvers}
+\input{sections/06_Parametric_Studies}
+\input{sections/07_Conclusion}
+
+%================================================
+\end{document}

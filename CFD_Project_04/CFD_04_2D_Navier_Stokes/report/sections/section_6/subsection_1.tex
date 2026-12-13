@@ -1,0 +1,61 @@
+
+\subsection{Effect of Reynolds Number}
+
+The effect of the Reynolds number on the cavity flow is investigated by performing simulations at $Re=50$, $100$, $200$, and $400$. All cases are solved using the RK4 method on a uniform $40\times40$ grid, with the remaining simulation parameters kept constant. The fluid is initially stationary in all cases. The common simulation parameters are listed in Table~\ref{tab:reynolds_setup}.
+
+\begin{table}[htbp]
+\centering
+\caption{Common simulation parameters for the Reynolds number study.}
+\label{tab:reynolds_setup}
+\begin{tabular}{lclc}
+\hline
+\textbf{Parameter} & \textbf{Value} &
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Grid resolution & $40\times40$ & Domain dimensions & $1\times1$ \\
+Reynolds number & $50$, $100$, $200$, $400$ & $\beta$ & 1 \\
+$A$ & 0.3 & Pseudo-time step ($\Delta t$) & 0.005 \\
+Relaxation parameter ($w$) & 1 & Convergence tolerance & $10^{-6}$ \\
+Upper-wall velocity & 1 & Numerical method & RK4 \\
+\hline
+\end{tabular}
+\end{table}
+
+The velocity-magnitude contours and streamlines for the four Reynolds numbers are presented in Fig.~\ref{fig:reynolds_effect}. The same contour levels are used in all four cases to facilitate comparison. As the Reynolds number increases, the secondary vortices become progressively larger. The position of the primary vortex center also changes, indicating a modification of the overall flow structure. These changes illustrate the influence of increasing inertial effects on the recirculating flow within the cavity.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/parameter_studies_re.pdf}
+    \caption{Effect of Reynolds number on the velocity magnitude and streamline patterns in the lid-driven cavity.}
+    \label{fig:reynolds_effect}
+\end{figure}
+
+The computational performance and final residuals for each case are summarized in Table~\ref{tab:reynolds_results}. All simulations satisfy the prescribed convergence criterion. However, the required number of iterations increases from 4034 at $Re=50$ to 10109 at $Re=400$. The elapsed computational time follows the same trend, increasing from approximately 6.57 s to 16.30 s.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Computational performance and final RMS residuals for the Reynolds number study.}
+\label{tab:reynolds_results}
+\begin{tabular}{c r r c c c c c}
+\hline
+\textbf{$Re$} &
+\textbf{Iterations} &
+\textbf{Time (s)} &
+\textbf{Total residual} &
+\textbf{Pressure} &
+\textbf{$u$} &
+\textbf{$v$} &
+\textbf{Converged} \\
+\hline
+50  & 4034  & 6.568  & $1.671\times10^{-4}$ & $1.786\times10^{-4}$ & $1.107\times10^{-4}$ & $1.991\times10^{-4}$ & Yes \\
+100 & 6040  & 9.857  & $1.593\times10^{-4}$ & $1.988\times10^{-4}$ & $1.170\times10^{-4}$ & $1.513\times10^{-4}$ & Yes \\
+200 & 7715  & 12.464 & $1.699\times10^{-4}$ & $1.833\times10^{-4}$ & $1.967\times10^{-4}$ & $1.195\times10^{-4}$ & Yes \\
+400 & 10109 & 16.304 & $1.650\times10^{-4}$ & $1.813\times10^{-4}$ & $1.977\times10^{-4}$ & $9.876\times10^{-5}$  & Yes \\
+\hline
+\end{tabular}
+\end{table}
+
+The increase in iteration count and elapsed time indicates that the numerical solution requires greater computational effort at higher Reynolds numbers. From $Re=50$ to $Re=400$, the iteration count increases by approximately 2.5 times, while the elapsed time increases by a similar factor.
+
+The final total RMS residuals remain within a relatively narrow range for all four cases, between approximately $1.59\times10^{-4}$ and $1.70\times10^{-4}$. No monotonic variation in the residual magnitude is observed with increasing Reynolds number. Since convergence is determined by the solution-update criterion rather than the RMS residuals, these values are used to compare the final residual levels, while all four cases are considered converged according to the prescribed criterion.

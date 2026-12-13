@@ -1,0 +1,109 @@
+\subsection{Code Structure and Organization}
+
+The project is implemented in Python and organized into three main parts: the main program, the source modules, and the study scripts. This structure separates the numerical implementation from individual simulation cases and allows the same numerical framework to be reused across different investigations.
+
+\paragraph{Main program}
+
+The main entry point is \texttt{main.py}. It imports the execution functions from the study scripts and determines which investigations are performed. Individual studies can be selected by enabling their corresponding function calls.
+
+\paragraph{Source modules}
+
+The \texttt{src/} directory contains the main components of the numerical framework. Their roles are summarized in Table~\ref{tab:source_modules}.
+
+\begin{table}[htbp]
+\centering
+\caption{Main source modules and their functions.}
+\label{tab:source_modules}
+\begin{tabular}{ll}
+\hline
+\textbf{File} & \textbf{Role} \\
+\hline
+\texttt{config.py} &
+Defines simulation parameters. \\
+
+\texttt{state.py} &
+Initializes and manages the solution variables. \\
+
+\texttt{grid.py} &
+Constructs the computational grid. \\
+
+\texttt{boundary\_conditions.py} &
+Implements cavity boundary conditions. \\
+
+\texttt{fluxes.py} &
+Calculates numerical fluxes and Jacobians. \\
+
+\texttt{rhs.py} &
+Evaluates the discretized equation residuals. \\
+
+\texttt{diagnostics.py} &
+Calculates convergence measures. \\
+
+\texttt{postprocessing.py} &
+Provides plotting and visualization functions. \\
+
+\texttt{simulation.py} &
+Runs the selected solver and records convergence and timing data. \\
+\hline
+\end{tabular}
+\end{table}
+
+The numerical solvers are located in the \texttt{src/solvers/} subdirectory:
+
+\begin{itemize}
+    \item \texttt{rk4\_solver.py}: Implements the explicit fourth-order Runge--Kutta method.
+    \item \texttt{apf\_solver.py}: Implements approximate factorization using successive directional sweeps.
+    \item \texttt{direct\_solver.py}: Assembles and solves the full two-dimensional sparse system.
+\end{itemize}
+
+The selected solver is called by \texttt{simulation.py}, which provides a common iterative procedure for all three methods.
+
+\paragraph{Study scripts}
+
+The \texttt{studies/} directory contains separate scripts for the numerical investigations. Each script defines the relevant simulation cases, executes the numerical solver, and handles the corresponding results. The studies are summarized in Table~\ref{tab:study_scripts}.
+
+\begin{table}[htbp]
+\centering
+\caption{Study scripts and their corresponding investigations.}
+\label{tab:study_scripts}
+\begin{tabular}{ll}
+\hline
+\textbf{File} & \textbf{Study} \\
+\hline
+\texttt{s01\_stability.py} &
+Numerical stability. \\
+
+\texttt{s02\_basic\_solution.py} &
+Baseline cavity flow. \\
+
+\texttt{s03\_grid\_convergence.py} &
+Grid convergence and observed order. \\
+
+\texttt{s04\_increase\_height.py} &
+Tall cavity flow. \\
+
+\texttt{s05\_vortex\_center.py} &
+Vorticity and vortex-center identification. \\
+
+\texttt{s06\_compare\_solver.py} &
+Comparison of numerical solvers. \\
+
+\texttt{s07\_parameter\_study\_re.py} &
+Reynolds-number effects. \\
+
+\texttt{s08\_parameter\_study\_aspect\_ratio.py} &
+Aspect-ratio effects. \\
+
+\texttt{s09\_parameter\_study\_lid\_velocity.py} &
+Moving-wall velocity effects. \\
+\hline
+\end{tabular}
+\end{table}
+
+The stability and baseline studies use a shared execution utility defined in \texttt{s00\_run\_study.py}. The other study scripts implement their own case management and result-processing procedures.
+
+\paragraph{Result storage}
+
+Simulation outputs are stored separately from the source code in individual subdirectories of \texttt{results/}. Depending on the study, these include numerical solution fields, grid coordinates, simulation parameters, convergence histories, performance data, and figures. Compressed NumPy files (\texttt{.npz}), CSV files, and image files are used to store the results for subsequent analysis and comparison.
+
+This organization separates the numerical implementation from the individual investigations and provides a consistent framework for the verification, solver comparison, and parametric studies presented in the following sections.

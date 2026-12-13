@@ -1,0 +1,18 @@
+\subsection{Post-processing and Vortex-Center Identification}
+
+The numerical results are post-processed using Python and Matplotlib. The flow field is visualized through contour plots of pressure, horizontal and vertical velocity components, and velocity magnitude. Streamlines are superimposed on velocity-magnitude contours to illustrate the flow direction and recirculation patterns. Convergence histories, grid-convergence results, and velocity profiles are also plotted for numerical analysis and comparison.
+
+For a more detailed investigation of the flow structure, the vorticity field is calculated from the velocity components:
+
+\begin{equation}
+    \omega_z=\frac{\partial v}{\partial x}
+    -\frac{\partial u}{\partial y}.
+\end{equation}
+
+The streamfunction is then reconstructed by solving the Poisson equation
+
+\begin{equation}
+    -\nabla^2\psi=\omega_z,
+\end{equation}
+
+with $\psi=0$ prescribed along all four walls. The resulting streamfunction field is used to identify candidate vortex centers from its local maxima and minima. Extrema with magnitudes below $10^{-3}$ times the maximum absolute interior streamfunction are excluded. Their locations are subsequently refined by fitting a quadratic function to the surrounding $3\times3$ grid points. The identified vortex centers are marked on the velocity-magnitude contour and streamline plots, and their coordinates are saved for further analysis.

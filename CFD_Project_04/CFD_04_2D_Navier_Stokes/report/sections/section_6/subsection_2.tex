@@ -1,0 +1,59 @@
+\subsection{Effect of Cavity Aspect Ratio}
+
+The effect of the cavity aspect ratio is investigated by varying the height-to-width ratio, $H/W$, while keeping the cavity width fixed at 1. Four aspect ratios are considered: $0.5$, $1$, $2$, and $4$. All simulations are performed at $Re=100$ using the RK4 method. The horizontal grid resolution is kept at $N_x=20$, while the vertical resolution is increased proportionally to the aspect ratio to maintain approximately square computational cells. The common simulation parameters are summarized in Table~\ref{tab:aspect_ratio_setup}.
+
+\begin{table}[htbp]
+\centering
+\caption{Common simulation parameters for the aspect-ratio study.}
+\label{tab:aspect_ratio_setup}
+\begin{tabular}{lclc}
+\hline
+\textbf{Parameter} & \textbf{Value} &
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Cavity width & 1 & Reynolds number & 100 \\
+Horizontal grid resolution & 20 & $\beta$ & 1 \\
+$A$ & 0.3 & Pseudo-time step ($\Delta t$) & 0.005 \\
+Relaxation parameter ($w$) & 1 & Convergence tolerance & $10^{-6}$ \\
+Upper-wall velocity & 1 & Numerical method & RK4 \\
+\hline
+\end{tabular}
+\end{table}
+
+The velocity-magnitude contours and streamlines for the four aspect ratios are presented in Fig.~\ref{fig:aspect_ratio_effect}. For $H/W=0.5$, the flow is dominated by the primary vortex, with relatively weak secondary flow structures. At $H/W=1$, smaller recirculation features become more apparent. Increasing the aspect ratio to $H/W=2$ results in two distinct vortices. For $H/W=4$, two developed vortices are observed, while an additional vortical structure appears to be beginning to form. These results demonstrate how increasing the cavity height leads to the development of additional recirculating regions.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/parameter_studies_aspect_ratio.pdf}
+    \caption{Effect of cavity aspect ratio on the velocity magnitude and streamline patterns at $Re=100$.}
+    \label{fig:aspect_ratio_effect}
+\end{figure}
+
+The computational performance and maximum velocity magnitude for each case are summarized in Table~\ref{tab:aspect_ratio_results}. The maximum velocity increases from approximately 0.807 at $H/W=0.5$ to 0.840 at $H/W=1$, and remains nearly unchanged for the larger aspect ratios. Thus, although the flow structure changes considerably with cavity height, the maximum velocity magnitude is relatively insensitive to further increases in aspect ratio beyond unity.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Computational performance and final residuals for the aspect-ratio study.}
+\label{tab:aspect_ratio_results}
+\begin{tabular}{c c r r c c c}
+\hline
+\textbf{$H/W$} &
+\textbf{Grid} &
+\textbf{Iterations} &
+\textbf{Time (s)} &
+\textbf{Maximum speed} &
+\textbf{Total residual} &
+\textbf{Converged} \\
+\hline
+0.5 & $20\times10$ & 3021 & 2.634  & 0.80668 & $1.520\times10^{-4}$ & Yes \\
+1.0 & $20\times20$ & 5655 & 5.833  & 0.83974 & $1.714\times10^{-4}$ & Yes \\
+2.0 & $20\times40$ & 7541 & 8.997  & 0.83946 & $1.637\times10^{-4}$ & Yes \\
+4.0 & $20\times80$ & 9205 & 14.642 & 0.83947 & $1.626\times10^{-4}$ & Yes \\
+\hline
+\end{tabular}
+\end{table}
+
+All four simulations satisfy the prescribed convergence criterion. The final total RMS residuals remain of the same order of magnitude, ranging from approximately $1.52\times10^{-4}$ to $1.71\times10^{-4}$, without a monotonic trend as the aspect ratio increases.
+
+The computational cost increases with the aspect ratio. The number of iterations rises from 3021 for $H/W=0.5$ to 9205 for $H/W=4$, while the elapsed computational time increases from 2.63 s to 14.64 s. This increase is associated with both the larger computational domain and the corresponding increase in grid resolution. The total number of interior cells increases from 200 to 1600 across the four cases. Therefore, the additional computational cost reflects the combined effects of the increased domain height, grid size, and iteration count.

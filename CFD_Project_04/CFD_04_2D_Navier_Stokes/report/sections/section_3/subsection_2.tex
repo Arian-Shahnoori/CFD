@@ -1,0 +1,287 @@
+\subsection{Spatial Discretization and Numerical Fluxes}
+
+The governing equations are discretized using the finite volume method. To obtain an algebraic system, the conservative form of the governing equations is integrated over each control volume $\Omega_{ij}$. Applying the divergence theorem to the flux terms gives
+
+\begin{equation}
+    \frac{d}{dt}\int_{\Omega_{ij}}\mathbf{U}\,d\Omega
+    +
+    \int_{\partial\Omega_{ij}}
+    \left(\mathbf{F}n_x+\mathbf{G}n_y\right)dS
+    =\mathbf{0},
+    \label{eq:finite_volume_integral}
+\end{equation}
+
+where $n_x$ and $n_y$ are the components of the outward unit normal vector to the control-volume boundary.
+
+For the uniform Cartesian grid described in Section~3.1, each control volume has dimensions $\Delta x\times\Delta y$. The volume integral is approximated using the value of the solution at the cell center, while the surface integrals are evaluated using the midpoint rule. This corresponds to second-order spatial accuracy for smooth solution fields. Consequently, the semi-discrete equations for each cell can be written as
+
+\begin{equation}
+    \frac{d\mathbf{U}_{ij}}{dt}
+    =
+    -\frac{\mathbf{F}_{i+\frac{1}{2},j}
+    -\mathbf{F}_{i-\frac{1}{2},j}}{\Delta x}
+    -\frac{\mathbf{G}_{i,j+\frac{1}{2}}
+    -\mathbf{G}_{i,j-\frac{1}{2}}}{\Delta y}.
+    \label{eq:semidiscrete_fv}
+\end{equation}
+
+The fluxes at the control-volume faces are calculated using central interpolation. For example, the flux at the right face of cell $(i,j)$ is
+
+\begin{equation}
+    \mathbf{F}_{i+\frac{1}{2},j}
+    =
+    \begin{pmatrix}
+        \dfrac{u_{i+\frac{1}{2},j}}{\beta}
+        \\[6pt]
+        u_{i+\frac{1}{2},j}^{2}
+        +p_{i+\frac{1}{2},j}
+        -\dfrac{1}{Re}
+        \dfrac{u_{i+1,j}-u_{i,j}}{\Delta x}
+        \\[6pt]
+        u_{i+\frac{1}{2},j}v_{i+\frac{1}{2},j}
+        -\dfrac{1}{Re}
+        \dfrac{v_{i+1,j}-v_{i,j}}{\Delta x}
+    \end{pmatrix},
+    \label{eq:x_face_flux}
+\end{equation}
+
+where the face values are obtained by arithmetic averaging:
+
+\begin{equation}
+    \begin{aligned}
+        u_{i+\frac{1}{2},j}
+        &=\frac{u_{i,j}+u_{i+1,j}}{2},\\
+        v_{i+\frac{1}{2},j}
+        &=\frac{v_{i,j}+v_{i+1,j}}{2},\\
+        p_{i+\frac{1}{2},j}
+        &=\frac{p_{i,j}+p_{i+1,j}}{2}.
+    \end{aligned}
+    \label{eq:x_face_averages}
+\end{equation}
+
+The fluxes in the vertical direction are evaluated in the same manner, using averages between cells $(i,j)$ and $(i,j+1)$ and central differences for the viscous terms. Thus,
+
+\begin{equation}
+    \mathbf{G}_{i,j+\frac{1}{2}}
+    =
+    \begin{pmatrix}
+        \dfrac{v_{i,j+\frac{1}{2}}}{\beta}
+        \\[6pt]
+        u_{i,j+\frac{1}{2}}v_{i,j+\frac{1}{2}}
+        -\dfrac{1}{Re}
+        \dfrac{u_{i,j+1}-u_{i,j}}{\Delta y}
+        \\[6pt]
+        v_{i,j+\frac{1}{2}}^{2}
+        +p_{i,j+\frac{1}{2}}
+        -\dfrac{1}{Re}
+        \dfrac{v_{i,j+1}-v_{i,j}}{\Delta y}
+    \end{pmatrix}.
+    \label{eq:y_face_flux}
+\end{equation}
+
+For the construction of the linear systems used by the implicit solution methods, the face fluxes are linearized with respect to the solution variables. Defining the solution increment as
+
+\begin{equation}
+    \delta\mathbf{U}_{ij}^{n+1}
+    =\mathbf{U}_{ij}^{n+1}-\mathbf{U}_{ij}^{n},
+\end{equation}
+
+a first-order Taylor expansion of the flux at the right face gives
+
+\begin{align}
+    \mathbf{F}_{i+\frac{1}{2},j}^{n+1}
+    \approx\;&
+    \mathbf{F}_{i+\frac{1}{2},j}^{n}
+    +
+    \left(
+    \frac{\partial\mathbf{F}_{i+\frac{1}{2},j}}
+    {\partial\mathbf{U}_{i,j}}
+    \right)^n
+    \delta\mathbf{U}_{i,j}^{n+1}
+    \nonumber\\
+    &+
+    \left(
+    \frac{\partial\mathbf{F}_{i+\frac{1}{2},j}}
+    {\partial\mathbf{U}_{i+1,j}}
+    \right)^n
+    \delta\mathbf{U}_{i+1,j}^{n+1}
+    +O\left(\|\delta\mathbf{U}\|^2\right).
+    \label{eq:flux_linearization}
+\end{align}
+
+Similar expansions are applied to the other face fluxes. Substituting these expressions into the discrete governing equations and collecting the terms associated with the solution increments yields
+
+\begin{equation}
+\begin{aligned}
+\Big[
+    \mathbf{I}
+    &+\Delta t\big(
+    \mathbf{A}_x E_{-1,0}
+    +\mathbf{B}_x
+    +\mathbf{C}_x E_{1,0}
+    \\
+    &\qquad\quad
+    +\mathbf{A}_y E_{0,-1}
+    +\mathbf{B}_y
+    +\mathbf{C}_y E_{0,1}
+    \big)
+\Big]
+\delta\mathbf{U}_{ij}^{n+1}
+=
+\Delta t\,\mathbf{RHS}_{ij}^{n}.
+\end{aligned}
+\label{eq:linearized_system}
+\end{equation}
+
+Here, $\mathbf{I}$ is the identity matrix, and the operators $E_{k,l}$ shift the solution increment to a neighboring cell according to
+
+\begin{equation}
+    E_{k,l}\delta\mathbf{U}_{ij}
+    =
+    \delta\mathbf{U}_{i+k,j+l}.
+    \label{eq:shift_operator}
+\end{equation}
+
+The coefficient matrices in the horizontal direction are defined as
+
+\begin{align}
+    \mathbf{A}_x
+    &=
+    -\frac{1}{\Delta x}
+    \left(
+    \frac{\partial\mathbf{F}_{i-\frac{1}{2},j}}
+    {\partial\mathbf{U}_{i-1,j}}
+    \right)^n,
+    \\
+    \mathbf{B}_x
+    &=
+    \frac{1}{\Delta x}
+    \left(
+    \frac{\partial\mathbf{F}_{i+\frac{1}{2},j}}
+    {\partial\mathbf{U}_{i,j}}
+    \right)^n
+    -
+    \frac{1}{\Delta x}
+    \left(
+    \frac{\partial\mathbf{F}_{i-\frac{1}{2},j}}
+    {\partial\mathbf{U}_{i,j}}
+    \right)^n,
+    \\
+    \mathbf{C}_x
+    &=
+    \frac{1}{\Delta x}
+    \left(
+    \frac{\partial\mathbf{F}_{i+\frac{1}{2},j}}
+    {\partial\mathbf{U}_{i+1,j}}
+    \right)^n.
+    \label{eq:x_jacobian_coefficients}
+\end{align}
+
+Similarly, the coefficient matrices in the vertical direction are
+
+\begin{align}
+    \mathbf{A}_y
+    &=
+    -\frac{1}{\Delta y}
+    \left(
+    \frac{\partial\mathbf{G}_{i,j-\frac{1}{2}}}
+    {\partial\mathbf{U}_{i,j-1}}
+    \right)^n,
+    \\
+    \mathbf{B}_y
+    &=
+    \frac{1}{\Delta y}
+    \left(
+    \frac{\partial\mathbf{G}_{i,j+\frac{1}{2}}}
+    {\partial\mathbf{U}_{i,j}}
+    \right)^n
+    -
+    \frac{1}{\Delta y}
+    \left(
+    \frac{\partial\mathbf{G}_{i,j-\frac{1}{2}}}
+    {\partial\mathbf{U}_{i,j}}
+    \right)^n,
+    \\
+    \mathbf{C}_y
+    &=
+    \frac{1}{\Delta y}
+    \left(
+    \frac{\partial\mathbf{G}_{i,j+\frac{1}{2}}}
+    {\partial\mathbf{U}_{i,j+1}}
+    \right)^n.
+    \label{eq:y_jacobian_coefficients}
+\end{align}
+
+The right-hand side of Equation~\eqref{eq:linearized_system} is the negative discrete divergence of the fluxes evaluated at the current iteration:
+
+\begin{equation}
+\begin{aligned}
+    \mathbf{RHS}_{ij}^{n}
+    ={}&
+    -\frac{
+    \mathbf{F}_{i+\frac{1}{2},j}^{n}
+    -\mathbf{F}_{i-\frac{1}{2},j}^{n}}
+    {\Delta x}
+    \\
+    &-
+    \frac{
+    \mathbf{G}_{i,j+\frac{1}{2}}^{n}
+    -\mathbf{G}_{i,j-\frac{1}{2}}^{n}}
+    {\Delta y}.
+\end{aligned}
+\label{eq:discrete_rhs}
+\end{equation}
+
+The derivatives appearing in Equations~\eqref{eq:x_jacobian_coefficients} and \eqref{eq:y_jacobian_coefficients} are Jacobian matrices. For a flux vector $\mathbf{F}$ and solution vector $\mathbf{U}$, the Jacobian is defined as
+
+\begin{equation}
+    \frac{\partial\mathbf{F}}{\partial\mathbf{U}}
+    =
+    \begin{pmatrix}
+        \dfrac{\partial F_1}{\partial U_1}
+        & \dfrac{\partial F_1}{\partial U_2}
+        & \dfrac{\partial F_1}{\partial U_3}
+        \\[6pt]
+        \dfrac{\partial F_2}{\partial U_1}
+        & \dfrac{\partial F_2}{\partial U_2}
+        & \dfrac{\partial F_2}{\partial U_3}
+        \\[6pt]
+        \dfrac{\partial F_3}{\partial U_1}
+        & \dfrac{\partial F_3}{\partial U_2}
+        & \dfrac{\partial F_3}{\partial U_3}
+    \end{pmatrix},
+    \qquad
+    \mathbf{U}=
+    \begin{pmatrix}
+        p\\u\\v
+    \end{pmatrix}.
+    \label{eq:flux_jacobian}
+\end{equation}
+
+As an example, the Jacobian of the vertical flux at the upper face of cell $(i,j)$ with respect to the solution vector in cell $(i,j+1)$ is
+
+\begin{equation}
+\begin{aligned}
+    \left(
+    \frac{\partial\mathbf{G}_{i,j+\frac{1}{2}}}
+    {\partial\mathbf{U}_{i,j+1}}
+    \right)^n
+    =
+    \begin{pmatrix}
+        0 & 0 & \dfrac{1}{2\beta}
+        \\[6pt]
+        0 &
+        \dfrac{v_{i,j+1}^{n}+v_{i,j}^{n}}{4}
+        -\dfrac{1}{Re\Delta y}
+        &
+        \dfrac{u_{i,j+1}^{n}+u_{i,j}^{n}}{4}
+        \\[6pt]
+        \dfrac{1}{2} & 0 &
+        \dfrac{v_{i,j+1}^{n}+v_{i,j}^{n}}{2}
+        -\dfrac{1}{Re\Delta y}
+    \end{pmatrix}.
+\end{aligned}
+\label{eq:example_flux_jacobian}
+\end{equation}
+
+The remaining Jacobian matrices are obtained in the same manner. Once these coefficients have been evaluated for all control volumes, Equation~\eqref{eq:linearized_system} can be assembled over the entire computational domain. The resulting global system has a sparse five-diagonal block structure, in which each block is a $3\times3$ matrix corresponding to the coupling between neighboring cells. The complete system can therefore be solved directly or approximated through directional factorization, as described in Section~3.4.

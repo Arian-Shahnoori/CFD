@@ -1,0 +1,40 @@
+\subsection{Initial and Boundary Conditions}
+
+The simulation is initialized with a fluid at rest throughout the computational domain:
+
+\begin{equation}
+    u(x,y,0)=0,
+    \qquad
+    v(x,y,0)=0.
+\end{equation}
+
+The velocity boundary conditions correspond to a moving upper wall and three stationary walls. A constant horizontal velocity $U_{\mathrm{wall}}$ is prescribed at the upper boundary, while the no-slip condition is imposed on the remaining walls. The resulting boundary conditions are
+
+\begin{align}
+    u(x,H) &= U_{\mathrm{wall}},
+    & v(x,H) &= 0,
+    \\
+    u(x,0) &= 0,
+    & v(x,0) &= 0,
+    \\
+    u(0,y) &= 0,
+    & v(0,y) &= 0,
+    \\
+    u(W,y) &= 0,
+    & v(W,y) &= 0.
+\end{align}
+
+
+\subsection{Dimensionless Parameters and Reynolds Number}
+
+The governing equations are expressed in dimensionless form, in which the Reynolds number is defined as
+
+\begin{equation}
+    Re = \frac{U_{\mathrm{ref}}L_{\mathrm{ref}}}{\nu},
+\end{equation}
+
+where $U_{\mathrm{ref}}$ and $L_{\mathrm{ref}}$ are the characteristic velocity and length scales, respectively, and $\nu$ is the kinematic viscosity. The Reynolds number represents the ratio of inertial to viscous effects. Increasing $Re$ corresponds to a greater relative contribution of inertia compared with viscous diffusion.
+
+In addition to the Reynolds number, the dimensionless upper-wall velocity, $U_{\mathrm{wall}}$, is treated as an independent parameter in this study. This allows the influence of the imposed wall motion on the flow field to be investigated separately from the Reynolds-number effects.
+
+The cavity aspect ratio, defined in Section~2.1, is also varied to examine the influence of domain geometry on the flow structure.

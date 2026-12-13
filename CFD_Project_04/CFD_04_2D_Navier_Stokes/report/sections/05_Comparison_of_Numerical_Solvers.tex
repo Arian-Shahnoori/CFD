@@ -1,0 +1,96 @@
+\section{Comparison of Numerical Solvers}
+
+The computational performance of the three numerical methods, RK4, APF, and DIRECT, is compared using the lid-driven cavity problem. The comparison considers the number of iterations required for convergence, elapsed computational time, and final residual norms. All three methods are tested using the same computational domain, grid, physical parameters, initial condition, and convergence tolerance.
+
+\subsection{Comparison Setup and Common Simulation Parameters}
+
+All simulations are performed on a square cavity with a $20\times20$ grid at $Re=100$. The fluid is initially stationary, with zero initial pressure and velocity in the interior cells. The same initial condition is used for all three methods. The common simulation parameters are summarized in Table~\ref{tab:solver_comparison_setup}.
+
+\begin{table}[htbp]
+\centering
+\caption{Common simulation parameters used for the solver comparison.}
+\label{tab:solver_comparison_setup}
+\begin{tabular}{lclc}
+\hline
+\textbf{Parameter} & \textbf{Value} &
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Grid resolution & $20\times20$ & Domain dimensions & $1\times1$ \\
+Reynolds number & 100 & $\beta$ & 1 \\
+$A$ & 0.3 & Pseudo-time step ($\Delta t$) & 0.01 \\
+Relaxation parameter ($w$) & 1 & Convergence tolerance & $10^{-6}$ \\
+Upper-wall velocity & 1 & Maximum iterations & 100000 \\
+\hline
+\end{tabular}
+\end{table}
+
+Each method is run independently from the same initial condition. Convergence is assessed using the solution-update criterion described in Section~3.5.
+
+\subsection{Iteration Count and Computational Time}
+
+The iteration counts and elapsed computational times obtained for the three methods are presented in Table~\ref{tab:solver_comparison_results}. All three methods reach the prescribed convergence criterion.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Computational performance and final residual norms for the three numerical methods.}
+\label{tab:solver_comparison_results}
+\begin{tabular}{lrrrrrrc}
+\hline
+\textbf{Method} &
+\textbf{Iterations} &
+\textbf{Time (s)} &
+\multicolumn{4}{c}{\textbf{Final RMS residual}} &
+\textbf{Converged} \\
+\cline{4-7}
+& & & \textbf{Total} & $\boldsymbol{p}$ & $\boldsymbol{u}$ & $\boldsymbol{v}$ & \\
+\hline
+RK4    & 3228 & 3.6167   & $7.851\times10^{-5}$ & $9.915\times10^{-5}$ & $5.908\times10^{-5}$ & $7.191\times10^{-5}$ & Yes \\
+APF    & 2569 & 122.0686 & $8.548\times10^{-5}$ & $9.874\times10^{-5}$ & $9.960\times10^{-5}$ & $4.742\times10^{-5}$ & Yes \\
+DIRECT & 2570 & 94.7950  & $8.577\times10^{-5}$ & $9.995\times10^{-5}$ & $9.797\times10^{-5}$ & $4.982\times10^{-5}$ & Yes \\
+\hline
+\end{tabular}
+\end{table}
+
+The APF and DIRECT methods require approximately 20\% fewer iterations than RK4. Their iteration counts are nearly identical, differing by only one iteration. However, their elapsed computational times are substantially higher. RK4 completes the simulation in approximately 3.62 s, compared with 122.07 s for APF and 94.80 s for DIRECT.
+
+Consequently, APF and DIRECT require approximately 33.8 and 26.2 times longer than RK4, respectively. Although DIRECT is faster than APF, taking approximately 22\% less time, both implicit methods remain considerably more expensive for this particular simulation.
+
+\subsection{Final Residuals and Convergence Behavior}
+
+To compare the final residuals independently of the stopping criterion, the residuals are evaluated after each simulation using the same right-hand-side calculation. The RMS residual for each variable is defined as
+
+\begin{equation}
+R_{\phi}
+=
+\sqrt{
+\frac{1}{N_xN_y}
+\sum_{i=1}^{N_x}
+\sum_{j=1}^{N_y}
+\mathcal{R}_{\phi,i,j}^{\,2}
+},
+\qquad
+\phi\in\{p,u,v\},
+\end{equation}
+
+where $\mathcal{R}_{\phi,i,j}$ denotes the corresponding right-hand-side residual in the interior cells. The combined RMS residual is calculated as
+
+\begin{equation}
+R_{\mathrm{total}}
+=
+\sqrt{
+\frac{R_p^2+R_u^2+R_v^2}{3}
+}.
+\end{equation}
+
+The final combined residuals are of the same order of magnitude for all three methods, ranging from $7.851\times10^{-5}$ to $8.577\times10^{-5}$. RK4 produces the lowest combined residual, while the APF and DIRECT results are very close to each other. The individual pressure and velocity residuals also show some variation between methods.
+
+It should be noted that the RMS residuals are not the quantities used to determine convergence. As described in Section~3.5, the stopping criterion is based on the norms of the solution updates between consecutive iterations, with a prescribed tolerance of $10^{-6}$. Therefore, the final RMS residuals being larger than this tolerance does not indicate a failure to converge. All three methods satisfy the specified update-based convergence criterion.
+
+\subsection{Discussion of Computational Efficiency}
+
+The results show that the number of iterations alone is not sufficient to assess the computational efficiency of a numerical method. Although APF and DIRECT converge in fewer iterations than RK4, the computational cost of each iteration is substantially higher. This is consistent with the additional linear-system solution procedures required by the two methods, whereas RK4 advances the solution through explicit stages.
+
+For the present $20\times20$ cavity problem, RK4 provides the lowest overall computational time while achieving a final residual comparable to those of the other methods. DIRECT performs better than APF in terms of elapsed time, despite requiring almost the same number of iterations. Thus, for this grid resolution and set of simulation parameters, RK4 is the most computationally efficient of the three methods.
+
+These results apply to the particular grid, Reynolds number, and numerical parameters considered here. The relative performance may change for larger grids or different flow conditions, where the computational cost and scalability of the linear-system solution methods may become more significant.

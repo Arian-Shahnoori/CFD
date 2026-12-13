@@ -1,0 +1,28 @@
+\subsection{Physical Problem and Computational Domain}
+
+The physical problem considered in this study is the two-dimensional lid-driven cavity flow. The computational domain consists of a rectangular enclosure of width $W$ and height $H$, filled with an incompressible fluid. 
+
+The domain geometry is defined as
+
+\begin{equation}
+    0 \leq x \leq W,
+    \qquad
+    0 \leq y \leq H.
+\end{equation}
+
+The geometry of the domain is illustrated in Fig.~\ref{fig:computational_domain}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{figures/computational_domain.png}
+    \caption{Geometry of the two-dimensional lid-driven cavity.}
+    \label{fig:computational_domain}
+\end{figure}
+
+The cavity geometry is characterized by its aspect ratio,
+\begin{equation}
+    AR = \frac{H}{W}.
+\end{equation}
+A square cavity with $W=H=1$ is used as the baseline configuration. Rectangular cavities with different aspect ratios are also considered in the parametric studies to investigate the influence of domain geometry on the flow structure.
+
+The computational domain is discretized using a structured Cartesian grid with $n_x$ and $n_y$ cells in the horizontal and vertical directions, respectively. Ghost cells are included outside the physical boundaries to facilitate the numerical implementation of the boundary conditions.
