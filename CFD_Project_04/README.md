@@ -5,14 +5,14 @@ A modular Python implementation for the numerical simulation of two-dimensional 
 ## Quick links
 
 - [Main program](CFD_04_2D_Navier_Stokes/code/main.py)
-- [Source code](code/src/)
-- [Solver implementations](code/src/solvers/)
-- [Study scripts](code/studies/)
-- [Post-processing and visualization](code/src/postprocessing.py)
-- [LaTeX report](report/main.tex)
-- [Report sections](report/sections/)
-- [Report figures](report/figures/)
-- [Compiled report (PDF)](report/CFD%234_NS_Cavity.pdf)
+- [Source code](CFD_04_2D_Navier_Stokes/code/src/)
+- [Solver implementations](CFD_04_2D_Navier_Stokes/code/src/solvers/)
+- [Study scripts](CFD_04_2D_Navier_Stokes/code/studies/)
+- [Post-processing and visualization](CFD_04_2D_Navier_Stokes/code/src/postprocessing.py)
+- [LaTeX report](CFD_04_2D_Navier_Stokes/report/main.tex)
+- [Report sections](CFD_04_2D_Navier_Stokes/report/sections/)
+- [Report figures](CFD_04_2D_Navier_Stokes/report/figures/)
+- [Compiled report (PDF)](CFD_04_2D_Navier_Stokes/report/CFD%234_NS_Cavity.pdf)
 
 ## Overview
 
@@ -64,7 +64,7 @@ $$
 
 The baseline configuration is a square cavity with $W=H=1$. Rectangular cavities are also considered in the aspect-ratio study.
 
-![Geometry of the two-dimensional lid-driven cavity](Report/figures/domain.png)
+![Geometry of the two-dimensional lid-driven cavity](CFD_04_2D_Navier_Stokes/report/figures/domain.png)
 
 *Computational domain and moving upper wall.*
 
@@ -283,9 +283,9 @@ Individual studies are available in `Code/studies/`. The study scripts define th
 
 The baseline case considers a square cavity with $Re=100$ on a $20\times20$ grid, using RK4. The simulation converges after 834 iterations, with an elapsed computational time of approximately 0.875 s. The report presents pressure, horizontal velocity, vertical velocity, and velocity-magnitude contours with streamlines, together with the evolution of the right-hand-side residual norms.
 
-![Baseline cavity-flow solution: pressure and velocity fields](Report/figures/basic_solution.png)
+![Baseline cavity-flow solution: pressure and velocity fields](CFD_04_2D_Navier_Stokes/report/figures/basic_solution.png)
 
-![Baseline pressure and velocity residual histories](Report/figures/basic_solution_convergence.png)
+![Baseline pressure and velocity residual histories](CFD_04_2D_Navier_Stokes/report/figures/basic_solution_convergence.png)
 
 ### 2. Grid convergence
 
@@ -297,9 +297,9 @@ $$
 
 The solutions become closer as the grid is refined. The estimated order is below the nominal second-order accuracy of the spatial discretization, so further refinement and verification would be required to assess the accuracy more precisely.
 
-![Differences between successive grid solutions](Report/figures/grid_differences.png)
+![Differences between successive grid solutions](CFD_04_2D_Navier_Stokes/report/figures/grid_differences.png)
 
-![Horizontal velocity profiles along the cavity mid-plane](Report/figures/velocity_profiles.png)
+![Horizontal velocity profiles along the cavity mid-plane](CFD_04_2D_Navier_Stokes/report/figures/velocity_profiles.png)
 
 ### 3. Tall-cavity flow
 
@@ -311,9 +311,9 @@ $$
 
 The simulation converges after 7985 iterations, with an elapsed time of approximately 7.07 s.
 
-![Velocity magnitude and residual convergence for the tall cavity](Report/figures/tall_cavity.png)
+![Velocity magnitude and residual convergence for the tall cavity](CFD_04_2D_Navier_Stokes/report/figures/tall_cavity.png)
 
-![Tall-cavity streamlines and identified vortex centers](Report/figures/velocity_streamlines_vortex_centers.png)
+![Tall-cavity streamlines and identified vortex centers](CFD_04_2D_Navier_Stokes/report/figures/velocity_streamlines_vortex_centers.png)
 
 ### 4. Numerical solver comparison
 
@@ -340,7 +340,7 @@ The Reynolds-number study considers $Re=50$, $100$, $200$, and $400$ on a $40\ti
 
 As Reynolds number increases, the secondary vortices become larger and the primary vortex center shifts. The iteration count and elapsed computational time also increase. The final total RMS residuals remain within a relatively narrow range and do not vary monotonically with Reynolds number.
 
-![Effect of Reynolds number on velocity magnitude and streamlines](Report/figures/velocity_magnitude_streamlines.png)
+![Effect of Reynolds number on velocity magnitude and streamlines](CFD_04_2D_Navier_Stokes/report/figures/velocity_magnitude_streamlines.png)
 
 ### 6. Effect of cavity aspect ratio
 
@@ -355,7 +355,7 @@ The cavity width is fixed at 1, while the height-to-width ratio is varied betwee
 
 The flow evolves from a dominant primary vortex at $H/W=0.5$ to two distinct vortices at $H/W=2$. At $H/W=4$, two developed vortices are visible, with an additional structure beginning to form. The maximum velocity changes little for aspect ratios greater than or equal to unity. Computational time increases with aspect ratio because both the domain height and the number of grid cells increase.
 
-![Effect of cavity aspect ratio on velocity magnitude and streamlines](Report/figures/parameter_studies_aspect_ratio.png)
+![Effect of cavity aspect ratio on velocity magnitude and streamlines](CFD_04_2D_Navier_Stokes/report/figures/parameter_studies_aspect_ratio.png)
 
 ### 7. Effect of upper-wall velocity
 
@@ -370,7 +370,7 @@ The upper-wall velocity is varied between 0.5 and 2.0 on a $40\times40$ square g
 
 Increasing the upper-wall velocity strengthens the circulation and makes the secondary vortices near the cavity corners more pronounced. The maximum velocity magnitude increases approximately in proportion to the imposed wall velocity. Iteration counts, elapsed times, and final residual levels remain relatively similar for the cases considered.
 
-![Effect of upper-wall velocity on velocity magnitude and streamlines](Report/figures/parameter_study_lid_velocity.png)
+![Effect of upper-wall velocity on velocity magnitude and streamlines](CFD_04_2D_Navier_Stokes/report/figures/parameter_study_lid_velocity.png)
 
 ## Vortex-center identification
 
