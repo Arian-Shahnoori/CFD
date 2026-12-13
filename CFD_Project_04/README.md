@@ -4,7 +4,7 @@ A modular Python implementation for the numerical simulation of two-dimensional 
 
 ## Quick links
 
-- [Main program](code/main.py)
+- [Main program](CFD_04_2D_Navier_Stokes/code/main.py)
 - [Source code](code/src/)
 - [Solver implementations](code/src/solvers/)
 - [Study scripts](code/studies/)
