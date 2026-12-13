@@ -64,7 +64,7 @@ $$
 
 The baseline configuration is a square cavity with $W=H=1$. Rectangular cavities are also considered in the aspect-ratio study.
 
-![Geometry of the two-dimensional lid-driven cavity](CFD_04_2D_Navier_Stokes/report/figures/domain.png)
+![Geometry of the two-dimensional lid-driven cavity](CFD_04_2D_Navier_Stokes/report/figures/computational_domain.png)
 
 *Computational domain and moving upper wall.*
 
